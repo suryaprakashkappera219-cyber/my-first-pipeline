@@ -1,25 +1,19 @@
 pipeline {
     agent any
     stages {
-        stage('Clone') {
+        stage('Build with Maven') {
             steps {
-                echo 'Code Cloned from GitHub!'
+                sh 'mvn clean package'
             }
         }
-        stage('Build') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Building App...'
-                sh 'ls -la'
+                sh 'docker build -t my-java-app .'
             }
         }
-        stage('Test') {
+        stage('Run Docker Container') {
             steps {
-                echo 'Running Tests...'
-            }
-        }
-        stage('Deploy') {
-            steps {
-                echo 'Deploying...'
+                sh 'docker run my-java-app'
             }
         }
     }
